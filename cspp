@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drainage Awareness Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0b6fa4;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 450px;
+      background: white;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #0b6fa4;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #094b70;
+    }
+
+    #complaintPage { display: none; }
+    .complaint-list {
+      background: #f1f1f1;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Drainage Awareness System</h1>
+  </header>
+
+  <!-- LOGIN PAGE -->
+  <div class="container" id="loginPage">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Enter Username" required>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- COMPLAINT PAGE -->
+  <div class="container" id="complaintPage">
+    <h2>Complaint Form</h2>
+    <form id="complaintForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <input type="text" id="location" placeholder="Location of Problem" required>
+      <textarea id="issue" placeholder="Describe the issue..." required></textarea>
+      <button type="submit">Submit Complaint</button>
+    </form>
+
+    <h3>Submitted Complaints:</h3>
+    <div id="complaintList"></div>
+  </div>
+
+  <script>
+    const loginPage = document.getElementById("loginPage");
+    const complaintPage = document.getElementById("complaintPage");
+    const loginForm = document.getElementById("loginForm");
+    const complaintForm = document.getElementById("complaintForm");
+    const complaintList = document.getElementById("complaintList");
+
+    // Simple fake login credentials
+    const USERNAME = "admin";
+    const PASSWORD = "1234";
+
+    // Handle login
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === USERNAME && pass === PASSWORD) {
+        alert("Login successful!");
+        loginPage.style.display = "none";
+        complaintPage.style.display = "block";
+      } else {
+        alert("Invalid username or password!");
+      }
+    });
+
+    // Handle complaint submission
+    complaintForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const location = document.getElementById("location").value;
+      const issue = document.getElementById("issue").value;
+
+      const div = document.createElement("div");
+      div.classList.add("complaint-list");
+      div.innerHTML = `
+        <strong>${name}</strong> (${email})<br>
+        <em>${location}</em><br>
+        ${issue}
+      `;
+      complaintList.appendChild(div);
+
+      complaintForm.reset();
+      alert("Complaint submitted successfully!");
+    });
+  </script>
+</body>
+</html>
